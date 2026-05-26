@@ -13,6 +13,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/artefacts")
@@ -30,27 +31,27 @@ public class MagicArticleController {
     @GetMapping
     public ResponseEntity<GeneralResponse> getAll(
             @RequestParam(required = false) MagicType category,
-            @RequestParam(required = false) Long provider,
+            @RequestParam(required = false) UUID provider,
             @RequestParam(required = false) BigDecimal maxPrice) {
         return buildResponse(HttpStatus.OK, "Articulos generados con exito",
                 articleService.getAll(category, provider, maxPrice));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<GeneralResponse> getById(@PathVariable Long id) {
+    public ResponseEntity<GeneralResponse> getById(@PathVariable UUID id) {
         return buildResponse(HttpStatus.OK, "Articulo generado con exito",
                 articleService.getById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<GeneralResponse> update(@PathVariable Long id,
+    public ResponseEntity<GeneralResponse> update(@PathVariable UUID id,
                                                   @RequestBody UpdateArticleRequest request) {
         return buildResponse(HttpStatus.OK, "Articulo actualizado con exito",
                 articleService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<GeneralResponse> delete(@PathVariable Long id) {
+    public ResponseEntity<GeneralResponse> delete(@PathVariable UUID id) {
         articleService.delete(id);
         return buildResponse(HttpStatus.OK, "Articulo borrado con exito", null);
     }

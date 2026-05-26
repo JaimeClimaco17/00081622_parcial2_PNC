@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -53,7 +54,7 @@ public class MagicArticleServiceImpl implements MagicArticleService {
     }
 
     @Override
-    public List<ArticleResponse> getAll(MagicType category, Long providerId, BigDecimal maxPrice) {
+    public List<ArticleResponse> getAll(MagicType category, UUID providerId, BigDecimal maxPrice) {
         List<MagicArticle> results;
 
         if (category != null && providerId != null && maxPrice != null)
@@ -77,13 +78,13 @@ public class MagicArticleServiceImpl implements MagicArticleService {
     }
 
     @Override
-    public ArticleResponse getById(Long id) {
+    public ArticleResponse getById(UUID id) {
         return articleMapper.toDto(findOrThrow(id));
     }
 
     @Override
     @Transactional
-    public ArticleResponse update(Long id, UpdateArticleRequest request) {
+    public ArticleResponse update(UUID id, UpdateArticleRequest request) {
         MagicArticle article = findOrThrow(id);
 
         if (request.getName() != null) {
@@ -96,7 +97,6 @@ public class MagicArticleServiceImpl implements MagicArticleService {
 
         if (request.getPrice() != null) article.setPrice(request.getPrice());
 
-        // Si cambia tipo o proveedor, revalidar compatibilidad
         MagicType newType = request.getType() != null ? request.getType() : article.getType();
         MagicProvider newProvider = article.getProvider();
 
@@ -117,12 +117,12 @@ public class MagicArticleServiceImpl implements MagicArticleService {
 
     @Override
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         findOrThrow(id);
         articleRepository.deleteById(id);
     }
 
-    private MagicArticle findOrThrow(Long id) {
+    private MagicArticle findOrThrow(UUID id) {
         return articleRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Article not found."));
     }

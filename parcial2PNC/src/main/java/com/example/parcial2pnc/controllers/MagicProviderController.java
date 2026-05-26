@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/providers")
@@ -26,19 +27,19 @@ public class MagicProviderController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<GeneralResponse> getById(@PathVariable Long id) {
+    public ResponseEntity<GeneralResponse> getById(@PathVariable UUID id) {
         return buildResponse(HttpStatus.OK, "Proveedor generado con exito",
                 providerService.getById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<GeneralResponse> update(@PathVariable Long id, @RequestBody UpdateProviderRequest request) {
+    public ResponseEntity<GeneralResponse> update(@PathVariable UUID id, @RequestBody UpdateProviderRequest request) {
         return buildResponse(HttpStatus.OK, "Proveedor actualizado con exito",
                 providerService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<GeneralResponse> delete(@PathVariable Long id) {
+    public ResponseEntity<GeneralResponse> delete(@PathVariable UUID id) {
         providerService.delete(id);
         return buildResponse(HttpStatus.OK, "Proveedor borrado con exito", null);
     }

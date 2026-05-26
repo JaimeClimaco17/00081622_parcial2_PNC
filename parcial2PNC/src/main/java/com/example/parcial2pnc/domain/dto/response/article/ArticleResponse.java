@@ -1,7 +1,14 @@
 package com.example.parcial2pnc.domain.dto.response.article;
 
-import lombok.*;
 
+import com.example.parcial2pnc.domain.dto.response.provider.ProviderResponse;
+import com.example.parcial2pnc.domain.enums.MagicType;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Data
@@ -11,7 +18,7 @@ import java.util.UUID;
 public class ArticleResponse {
     private UUID id;
     private String name;
-    private Enum type;
-    private Integer provider;
-    private Float price;
+    private MagicType type;
+    private BigDecimal price;
+    private ProviderResponse provider;
 }

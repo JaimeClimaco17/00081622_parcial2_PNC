@@ -4,6 +4,7 @@ import com.example.parcial2pnc.domain.enums.MagicType;
 import jakarta.validation.constraints.*;
 import lombok.*;
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class CreateArticleRequest {
@@ -19,5 +20,5 @@ public class CreateArticleRequest {
     private BigDecimal price;
 
     @NotNull(message = "Provider ID is required.")
-    private Long providerId;
+    private UUID providerId;
 }

@@ -14,6 +14,8 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class MagicProviderServiceImpl implements MagicProviderService {
@@ -34,13 +36,13 @@ public class MagicProviderServiceImpl implements MagicProviderService {
     }
 
     @Override
-    public ProviderResponse getById(Long id) {
+    public ProviderResponse getById(UUID id) {
         return providerMapper.toDto(findOrThrow(id));
     }
 
     @Override
     @Transactional
-    public ProviderResponse update(Long id, UpdateProviderRequest request) {
+    public ProviderResponse update(UUID id, UpdateProviderRequest request) {
         MagicProvider provider = findOrThrow(id);
 
         if (request.getName() != null) {
@@ -57,14 +59,14 @@ public class MagicProviderServiceImpl implements MagicProviderService {
 
     @Override
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         findOrThrow(id);
         if (articleRepository.existsByProviderId(id))
             throw new ConflictException("Cannot delete provider: it has articles assigned.");
         providerRepository.deleteById(id);
     }
 
-    private MagicProvider findOrThrow(Long id) {
+    private MagicProvider findOrThrow(UUID id) {
         return providerRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Provider not found."));
     }
